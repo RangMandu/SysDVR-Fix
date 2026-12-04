@@ -5,15 +5,15 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 9.x
     - name: Setup JDK 17
-      uses: actions/setup-java@v3
+      uses: actions/setup-java@v4
       with:
         java-version: 17
         distribution: temurin  
@@ -22,7 +22,7 @@ jobs:
       with:
         ndk-version: "25.2.9519653"
     - name: Configure native cache
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: |
           ${{ github.workspace }}/Client/Platform/Android/app/jni/cimgui
@@ -42,7 +42,7 @@ jobs:
         chmod +x buildbinaries.sh
         ./buildbinaries.sh
     - name: Configure gradle cache
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: |
           ${{ github.workspace }}/Client/Platform/Android/.gradle
