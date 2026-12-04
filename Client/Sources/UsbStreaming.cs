@@ -125,12 +125,15 @@ namespace SysDVR.Client.Sources
             if (err != LibUsbDotNet.Error.Success || transfer != buffer.Length)
             	throw new Exception($"libusb write handshake failed, result: {err} len: {transfer}");
 
-			var response = new byte[expectedSize];
-            (err, transfer) = await reader.ReadAsync(response, 0, expectedSize, 1500).ConfigureAwait(false);
+			// Experimental: receive into a packet-aligned buffer, but keep protocol length strict.
+            int receiveSize = checked(((expectedSize + 511) / 512) * 512);
+            var response = new byte[receiveSize];
+            Program.DebugLog($"USB handshake test: expected={expectedSize}, buffer={receiveSize}");
+            (err, transfer) = await reader.ReadAsync(response, 0, receiveSize, 1500).ConfigureAwait(false);
             if (err != LibUsbDotNet.Error.Success || transfer != expectedSize)
                 throw new Exception($"libusb receive handshake failed, result: {err} len: {transfer}/{expectedSize}");
 
-			return response;
+			return response.AsSpan(0, expectedSize).ToArray();
         }
 
 		public override void Dispose()
