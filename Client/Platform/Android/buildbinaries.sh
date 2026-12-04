@@ -62,7 +62,7 @@ if [ ! -e "app/jni/cimgui/cimgui/cimgui_r2" ]; then
 	cd ..
 	mv $(pwd)/CimguiSDL2Cross/cimgui ./app/jni/cimgui/
 	mv $(pwd)/CimguiSDL2Cross/Android.mk ./app/jni/cimgui/
-	rm -rf $(pwd)/CimguiSDL2Cross/
+	rm -rf $(pwd)/CimguiSDL2Cross/ || { sleep 3; rm -rf $(pwd)/CimguiSDL2Cross/; }
 	echo ok > "app/jni/cimgui/cimgui/cimgui_r2"
 fi
 
