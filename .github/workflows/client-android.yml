@@ -41,9 +41,6 @@ jobs:
         ln -s $(pwd)/../Resources/resources $(pwd)/app/src/main/assets
         chmod +x buildbinaries.sh
         ./buildbinaries.sh
-    - name: Extract keystore from secrets
-      run: |
-        echo ${{ secrets.ANDROID_CI_CERT }} | base64 -d > /tmp/CI.jks
     - name: Configure gradle cache
       uses: actions/cache@v3
       with:
@@ -56,10 +53,10 @@ jobs:
       run: |
         cd ./Client/Platform/Android
         chmod +x gradlew
-        ./gradlew assembleRelease
+        ./gradlew assembleDebug
       env: 
         ANDROID_CI_KEY: ${{ secrets.ANDROID_CI_KEY }}
     - uses: actions/upload-artifact@v4
       with:
-        name: SysDVR-Client
-        path: ./Client/Platform/Android/app/build/outputs/apk/release/app-release.apk
+        name: SysDVR-Y700-Fix
+        path: ./Client/Platform/Android/app/build/outputs/apk/debug/app-debug.apk
